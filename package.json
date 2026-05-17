@@ -1,0 +1,28 @@
+{
+  "name": "@kajaril/compliance-audit-skill",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Claude Code skill: EU AI Act + GDPR compliance audit for agent codebases",
+  "bin": {
+    "compliance-audit-skill": "bin/install.js"
+  },
+  "files": [
+    "SKILL.md",
+    "bin/",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "kajaril <studio@kajaril.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kajaril/compliance-audit-skill.git"
+  },
+  "homepage": "https://kajaril.com",
+  "bugs": {
+    "url": "https://github.com/kajaril/compliance-audit-skill/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

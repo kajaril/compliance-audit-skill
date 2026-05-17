@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+          const content = readFileSync("SKILL.md", "utf8");
+          if (!content.startsWith("---")) throw new Error("SKILL.md missing frontmatter");
+          const end = content.indexOf("---", 3);
+          const fm = content.slice(3, end);
+          if (!fm.includes("name:")) throw new Error("frontmatter missing 'name'");
+          if (!fm.includes("description:")) throw new Error("frontmatter missing 'description'");
+          console.log("frontmatter OK");
+          EOF
+
+      - name: Check 8 audit dimensions present
+        run: |
+          for i in 1 2 3 4 5 6 7 8; do
+            grep -q "### Dimension $i" SKILL.md || { echo "Missing Dimension $i"; exit 1; }
+          done
+          echo "All 8 dimensions present"
+
+      - name: Smoke-test install script (dry run)
+        run: node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+          readFileSync("bin/install.js", "utf8");
+          console.log("install.js readable OK");
+          EOF

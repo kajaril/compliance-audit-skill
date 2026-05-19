@@ -36,7 +36,8 @@ jobs:
           echo "All 8 dimensions present"
 
       - name: Smoke-test install script (dry run)
-        run: node --input-type=module <<'EOF'
+        run: |
+          node --input-type=module <<'EOF'
           import { readFileSync } from "node:fs";
           readFileSync("bin/install.js", "utf8");
           console.log("install.js readable OK");

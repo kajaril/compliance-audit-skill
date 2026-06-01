@@ -15,11 +15,11 @@
   "author": "kajaril <studio@kajaril.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kajaril/compliance-audit-skill.git"
+    "url": "https://github.com/mightbesaad/compliance-audit-skill.git"
   },
   "homepage": "https://kajaril.com",
   "bugs": {
-    "url": "https://github.com/kajaril/compliance-audit-skill/issues"
+    "url": "https://github.com/mightbesaad/compliance-audit-skill/issues"
   },
   "publishConfig": {
     "access": "public",
